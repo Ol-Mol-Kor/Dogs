@@ -29,10 +29,13 @@ def show_image():  # функция загрузки изображения в �
             img.thumbnail(img_size)
             # img.thumbnail((300, 300))
             img = ImageTk.PhotoImage(img)  # обрабатываем картинку
-            new_window = Toplevel(window)  # новое окно
-            new_window.title("Случайное изображение пёсика")
-            label = ttk.Label(new_window, image=img)
-            label.pack()
+            # new_window = Toplevel(window)  # новое окно
+            # new_window.title("Случайное изображение пёсика")
+            tab = ttk.Frame(notebook)
+            notebook.add(tab, text=f'Изображение №{notebook.index('end') + 1}')  # чтобы у картинок был № с 1
+            label = ttk.Label(tab, image=img)
+            # label = ttk.Label(new_window, image=img)
+            label.pack(padx=10, pady=10)
             # label.config(image=img)  #  загружаем картинку
             label.image = img
 
@@ -71,5 +74,10 @@ height_label.pack(side='left', padx=(10, 0))
 height_spinbox = ttk.Spinbox(from_=200, to=500, increment=50, width=5)
 height_spinbox.pack(side='left', padx=(0, 10))
 
+top_level_window = Toplevel(window)  # Создаем окно для Notebook  с закладками
+top_level_window.title("Изображения собачек")
+
+notebook = ttk.Notebook(top_level_window)
+notebook.pack(expand=True, fill='both', pady=10, padx=10)
 
 window.mainloop()
