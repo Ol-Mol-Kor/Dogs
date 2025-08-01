@@ -25,9 +25,15 @@ def show_image():  # функция загрузки изображения в �
             response.raise_for_status()  # получаем статус ответа
             img_data = BytesIO(response.content)  # загружаем запрос
             img = Image.open(img_data)  # получаем картинки под размер 300-300
-            img.thumbnail((300, 300))
+            img_size = (int(width_spinbox.get()), int(height_spinbox.get()))
+            img.thumbnail(img_size)
+            # img.thumbnail((300, 300))
             img = ImageTk.PhotoImage(img)  # обрабатываем картинку
-            label.config(image=img)  #  загружаем картинку
+            new_window = Toplevel(window)  # новое окно
+            new_window.title("Случайное изображение пёсика")
+            label = ttk.Label(new_window, image=img)
+            label.pack()
+            # label.config(image=img)  #  загружаем картинку
             label.image = img
 
         except requests.RequestException as e:
@@ -52,5 +58,18 @@ button.pack(padx=10, pady=10)
 
 progress = ttk.Progressbar(mode='determinate', length=300)  # Используем ttk.Progressbar для индикации загрузки
 progress.pack(padx=10, pady=10)
+
+# Ширина спинбокса
+width_label = ttk.Label(text="Ширина:")
+width_label.pack(side='left', padx=(10, 0))
+width_spinbox = ttk.Spinbox(from_=200, to=500, increment=50, width=5)
+width_spinbox.pack(side='left', padx=(0, 10))
+
+# Высота
+height_label = ttk.Label(text="Высота:")
+height_label.pack(side='left', padx=(10, 0))
+height_spinbox = ttk.Spinbox(from_=200, to=500, increment=50, width=5)
+height_spinbox.pack(side='left', padx=(0, 10))
+
 
 window.mainloop()
