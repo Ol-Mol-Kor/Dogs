@@ -11,6 +11,9 @@ def get_random_dog_image():
         response = requests.get('https://dog.ceo/api/breeds/image/random')
         response.raise_for_status()
         data = response.json()  # обрабатываем json
+        # print(data)
+        # print(data['status'])
+        # print(data['message'])
         return data['message']  #  получаем ссылку на изображение с сайта
     except Exception as e:
         messagebox.showerror("Ошибка", f"Ошибка при запросе к API: {e}")
@@ -67,12 +70,14 @@ width_label = ttk.Label(text="Ширина:")
 width_label.pack(side='left', padx=(10, 0))
 width_spinbox = ttk.Spinbox(from_=200, to=500, increment=50, width=5)
 width_spinbox.pack(side='left', padx=(0, 10))
+width_spinbox.set(300)  # чтобы по умолчанию стоял размер 300 и его можно было менять
 
 # Высота
 height_label = ttk.Label(text="Высота:")
 height_label.pack(side='left', padx=(10, 0))
 height_spinbox = ttk.Spinbox(from_=200, to=500, increment=50, width=5)
 height_spinbox.pack(side='left', padx=(0, 10))
+height_spinbox(300)
 
 top_level_window = Toplevel(window)  # Создаем окно для Notebook  с закладками
 top_level_window.title("Изображения собачек")
